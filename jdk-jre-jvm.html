@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JDK, JRE & JVM Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.6s ease-out;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide h1 {
+            color: #667eea;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .slide h3 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin: 25px 0 15px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .slide h3:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transform: translateX(10px);
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .slide p {
+            color: #333;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h4 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+            text-align: center;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-slide {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .welcome-icon {
+            font-size: 8em;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .thank-you-slide {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+
+        .social-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-box {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .step-box:hover {
+            border-color: #764ba2;
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.3em;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            color: #333;
+            font-size: 1.2em;
+            margin: 15px 0;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+            
+            .slide h1 {
+                font-size: 2.5em;
+            }
+            
+            .slide h2 {
+                font-size: 2em;
+            }
+            
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">1 / 12</div>
+    
+    <div class="presentation-container">
+        <!-- Slide 1: Welcome -->
+        <div class="slide active">
+            <div class="welcome-slide">
+                <div class="welcome-icon">☕</div>
+                <h1>Understanding Java</h1>
+                <h2 style="border: none;">JDK, JRE & JVM</h2>
+                <p class="subtitle">A Complete Visual Guide for Developers</p>
+                <p class="subtitle" style="margin-top: 40px; color: #999;">Press → or click Next to begin</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide">
+            <h2>🎯 Introduction</h2>
+            <p>When you start learning Java, you'll encounter three fundamental components:</p>
+            
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon">🏭</div>
+                    <h4>JDK</h4>
+                    <p>Java Development Kit - The complete factory for building Java applications</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🚗</div>
+                    <h4>JRE</h4>
+                    <p>Java Runtime Environment - The showroom where applications run</p>
+                </div>
+                <div class="card">
+                    <div class="icon">⚙️</div>
+                    <h4>JVM</h4>
+                    <p>Java Virtual Machine - The engine that executes your code</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>🚗 Car Manufacturing Analogy:</strong><br>
+                Think of Java like building and running a car. The JDK is the factory, JRE is the showroom, and JVM is the engine that powers everything.
+            </div>
+        </div>
+
+        <!-- Slide 3: JVM -->
+        <div class="slide">
+            <h2>❤️ JVM - Java Virtual Machine</h2>
+            
+            <div class="info-box">
+                <h3>What is JVM?</h3>
+                <p>The JVM is the heart of Java, responsible for executing Java programs. It reads and executes bytecode, making Java truly platform-independent.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="icon">🌍</div>
+                    <h4>Platform Independence</h4>
+                    <p>Write your code on Windows, run it on Linux or Mac - same bytecode works everywhere!</p>
+                </div>
+                <div class="card">
+                    <div class="icon">📦</div>
+                    <h4>Bytecode Execution</h4>
+                    <p>Java code → Bytecode → JVM converts to machine code for your OS</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Key Concept:</strong> Bytecode is platform-independent, but JVM is platform-dependent. Each operating system needs its own JVM version.
+            </div>
+        </div>
+
+        <!-- Slide 4: JVM Execution Process -->
+        <div class="slide">
+            <h2>⚙️ How JVM Works</h2>
+            
+            <div class="step-box">
+                <span class="step-number">1</span>
+                <strong>Loading:</strong> The class loader loads .class files (bytecode) into memory
+            </div>
+            
+            <div class="step-box">
+                <span class="step-number">2</span>
+                <strong>Linking:</strong> Verifies and prepares classes for execution
+            </div>
+            
+            <div class="step-box">
+                <span class="step-number">3</span>
+                <strong>Initialization:</strong> Executes static blocks and initializes variables
+            </div>
+            
+            <div class="step-box">
+                <span class="step-number">4</span>
+                <strong>Execution:</strong> JVM interprets or compiles bytecode into machine code using JIT (Just-In-Time) compiler
+            </div>
+
+            <div class="card" style="margin-top: 30px;">
+                <div class="icon">🛡️</div>
+                <h4>Additional Responsibilities</h4>
+                <p>Memory management • Garbage collection • Security enforcement</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: JRE -->
+        <div class="slide">
+            <h2>🧠 JRE - Java Runtime Environment</h2>
+            
+            <div class="info-box">
+                <h3>What is JRE?</h3>
+                <p>The JRE provides the complete environment to run Java programs. It's like having the engine + fuel + wheels - everything needed to make your application run smoothly.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📦</div>
+                <h4>What's Inside JRE?</h4>
+                <ul>
+                    <li>The JVM (Java Virtual Machine)</li>
+                    <li>Class libraries (java.lang, java.util, etc.)</li>
+                    <li>Supporting files and runtime components</li>
+                </ul>
+            </div>
+
+            <div class="info-box" style="background: #fff3cd; border-color: #ffc107;">
+                <strong>⚠️ Important:</strong> The JRE cannot compile or debug Java programs. It's only used for running them. End users who just need to run Java applications only need JRE, not JDK.
+            </div>
+        </div>
+
+        <!-- Slide 6: JRE Working Flow -->
+        <div class="slide">
+            <h2>🔁 JRE Working Flow</h2>
+            
+            <div class="grid-2" style="grid-template-columns: 1fr;">
+                <div class="step-box">
+                    <span class="step-number">1</span>
+                    <strong>Load:</strong> Loads the compiled .class file (bytecode)
+                </div>
+                
+                <div class="step-box">
+                    <span class="step-number">2</span>
+                    <strong>Verify:</strong> Verifies bytecode for security and correctness
+                </div>
+                
+                <div class="step-box">
+                    <span class="step-number">3</span>
+                    <strong>Execute:</strong> Uses JVM to execute the instructions
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 40px;">
+                <div class="icon">✅</div>
+                <h4>Result</h4>
+                <p style="font-size: 1.4em; text-align: center;">Your Java program runs successfully!</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: JDK -->
+        <div class="slide">
+            <h2>💻 JDK - Java Development Kit</h2>
+            
+            <div class="info-box">
+                <h3>The Developer's Complete Toolkit</h3>
+                <p>The JDK is a complete software development kit used to build, compile, and debug Java programs. It includes both the JRE (to run programs) and development tools (to create programs).</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🧰</div>
+                <h4>What's Inside JDK?</h4>
+                <div class="grid-2">
+                    <div>
+                        <strong>JRE Components:</strong>
+                        <ul>
+                            <li>JVM</li>
+                            <li>Standard Libraries</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong>Development Tools:</strong>
+                        <ul>
+                            <li>javac (Compiler)</li>
+                            <li>jar (Packaging)</li>
+                            <li>javadoc (Documentation)</li>
+                            <li>debugger (Error finder)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>👉 Remember:</strong> <span class="highlight">JDK = JRE + Development Tools</span>
+            </div>
+        </div>
+
+        <!-- Slide 8: JDK Workflow -->
+        <div class="slide">
+            <h2>💡 JDK in Action</h2>
+            
+            <div class="step-box">
+                <span class="step-number">1</span>
+                <strong>Write Code:</strong> Create HelloWorld.java with your favorite editor
+            </div>
+            
+            <div class="step-box">
+                <span class="step-number">2</span>
+                <strong>Compile:</strong> JDK's compiler (javac) converts it to bytecode → HelloWorld.class
+            </div>
+            
+            <div class="step-box">
+                <span class="step-number">3</span>
+                <strong>Execute:</strong> JRE runs the bytecode using JVM → Output appears on screen
+            </div>
+
+            <div class="grid-3" style="margin-top: 40px;">
+                <div class="card">
+                    <h4>🔹 JDK</h4>
+                    <p>Helps you CREATE Java programs</p>
+                </div>
+                <div class="card">
+                    <h4>🔹 JRE</h4>
+                    <p>Helps you RUN them</p>
+                </div>
+                <div class="card">
+                    <h4>🔹 JVM</h4>
+                    <p>Helps you EXECUTE them</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Comparison Table -->
+        <div class="slide">
+            <h2>⚙️ Quick Comparison</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>JDK</th>
+                        <th>JRE</th>
+                        <th>JVM</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Purpose</strong></td>
+                        <td>Develop Java applications</td>
+                        <td>Run Java applications</td>
+                        <td>Execute Java bytecode</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Includes</strong></td>
+                        <td>JRE + Dev tools</td>
+                        <td>JVM + Libraries</td>
+                        <td>ClassLoader, JIT, GC</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Platform</strong></td>
+                        <td>OS-dependent</td>
+                        <td>OS-dependent</td>
+                        <td>OS-specific</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Use Case</strong></td>
+                        <td>Writing & compiling code</td>
+                        <td>Running Java programs</td>
+                        <td>Executing bytecode</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 10: Real-World Analogy -->
+        <div class="slide">
+            <h2>🏢 Real-World Example</h2>
+            
+            <div class="info-box">
+                <h3>Imagine Amazon's Software Development Process:</h3>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon">👨‍💻</div>
+                    <h4>JDK</h4>
+                    <p><strong>Developer Team</strong></p>
+                    <p>Writing and building the code, creating new features</p>
+                </div>
+                
+                <div class="card">
+                    <div class="icon">🧪</div>
+                    <h4>JRE</h4>
+                    <p><strong>Testing Environment</strong></p>
+                    <p>Where applications are run and tested before deployment</p>
+                </div>
+                
+                <div class="card">
+                    <div class="icon">🖥️</div>
+                    <h4>JVM</h4>
+                    <p><strong>Server Engine</strong></p>
+                    <p>Executing the final application for millions of users</p>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 30px;">
+                <strong>🎯 The Big Picture:</strong> All three components work together seamlessly to make Java projects run smoothly at enterprise scale!
+            </div>
+        </div>
+
+        <!-- Slide 11: Key Takeaways -->
+        <div class="slide">
+            <h2>⚙️ Important Notes</h2>
+            
+            <div class="card">
+                <h4>✅ Who Needs What?</h4>
+                <ul>
+                    <li><strong>Developers:</strong> Need JDK (includes everything)</li>
+                    <li><strong>End Users:</strong> Need only JRE (just to run apps)</li>
+                    <li><strong>JVM:</strong> Core engine for execution (included in both)</li>
+                </ul>
+            </div>
+
+            <div class="grid-2" style="margin-top: 30px;">
+                <div class="info-box">
+                    <strong>⚠️ Platform Dependency:</strong><br>
+                    JDK, JRE, and JVM are all platform-dependent. You need the right version for Windows, Linux, or macOS.
+                </div>
+                
+                <div class="info-box" style="background: #d4edda; border-color: #28a745;">
+                    <strong>✅ Platform Independence:</strong><br>
+                    Java bytecode itself is platform-independent. Write once, run anywhere!
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px;">
+                <div class="icon">🎓</div>
+                <h4>Remember the Formula</h4>
+                <p style="text-align: center; font-size: 1.5em; margin-top: 20px;">
+                    <strong>JDK = JRE + Development Tools</strong><br>
+                    <strong>JRE = JVM + Libraries</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Thank You -->
+        <div class="slide">
+            <div class="thank-you-slide">
+                <div class="icon" style="font-size: 6em;">🎉</div>
+                <h1>Thank You!</h1>
+                <p style="font-size: 1.5em; color: #666; margin-top: 20px;">
+                    Now you understand JDK, JRE & JVM completely!
+                </p>
+                
+                <div class="social-buttons">
+                    <a href="#" class="social-btn">👍 Like</a>
+                    <a href="#" class="social-btn">📤 Share</a>
+                    <a href="#" class="social-btn">🔔 Subscribe</a>
+                </div>
+                
+                <p style="margin-top: 50px; color: #999; font-size: 1.2em;">
+                    Keep coding and keep learning! ☕
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn">← Previous</button>
+        <button class="nav-btn" id="nextBtn">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            
+            prevBtn.style.opacity = currentSlide === 0 ? '0.5' : '1';
+            nextBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.5' : '1';
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
